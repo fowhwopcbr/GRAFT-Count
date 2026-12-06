@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graft-count"
+version = "1.0.0"
+description = "Gabor-routed frequency and temporal video crowd counting"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "Pillow>=9",
+  "timm>=0.9",
+  "opencv-python-headless>=4.5",
+  "h5py>=3",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["black==24.8.0", "isort==5.13.2", "pyflakes==3.2.0"]
+
+[project.scripts]
+graftcount = "graftcount.cli:main"
+graftcount-analyze = "graftcount.diagnostics.analysis:main"
+graftcount-export = "graftcount.diagnostics.export:main"
+graftcount-profile = "graftcount.diagnostics.profiling:main"
+
+[tool.setuptools]
+license-files = ["third_party/ConvNeXt-LICENSE.txt"]
+
+[tool.setuptools.packages.find]
+include = ["graftcount*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
